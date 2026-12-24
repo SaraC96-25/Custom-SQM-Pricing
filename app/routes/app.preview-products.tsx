@@ -1,23 +1,8 @@
-import { useLoaderData } from "react-router";
+import type { LoaderFunctionArgs } from "react-router";
+import { redirect } from "react-router";
 
-import { PreviewProductsPage } from "../components/preview-products-page";
-import { previewProductsAction, previewProductsLoader } from "../features/preview-products.server";
-
-export const loader = previewProductsLoader;
-export const action = previewProductsAction;
-
-export default function PreviewProductsRoute() {
-  const { products, collectionOptions, filters, pagination, setup } =
-    useLoaderData<typeof loader>();
-
-  return (
-    <PreviewProductsPage
-      products={products}
-      collectionOptions={collectionOptions}
-      filters={filters}
-      pagination={pagination}
-      isIndexRoute={false}
-      setup={setup}
-    />
-  );
-}
+// Vecchio indirizzo, ora in Prezzi prodotto > Anteprima di stampa
+export const loader = ({ request }: LoaderFunctionArgs) => {
+  const url = new URL(request.url);
+  return redirect(`/app/anteprima-stampa${url.search}`);
+};
