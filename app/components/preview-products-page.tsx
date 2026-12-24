@@ -29,6 +29,7 @@ import type {
   PreviewProductsActionData,
   ProductCollectionOption,
 } from "../features/preview-products.server";
+import { SectionTabs } from "./section-tabs";
 
 type PreviewProductsPageProps = {
   products: PreviewProduct[];
@@ -345,9 +346,10 @@ export function PreviewProductsPage({
 
   return (
     <Page
-      title="Anteprima di stampa"
-      subtitle="Trova rapidamente i prodotti giusti, controlla il loro stato Shopify e attiva l'anteprima solo dove serve."
+      title="Prezzi prodotto"
+      subtitle="Anteprima di stampa: trova i prodotti, controlla lo stato e attiva l'anteprima solo dove serve."
     >
+      <SectionTabs section="prezzi" />
       <Layout>
         <Layout.Section>
           <Card padding="500">
