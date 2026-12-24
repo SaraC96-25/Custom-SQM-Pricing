@@ -289,6 +289,36 @@ function formatEuro(value: number) {
   return value.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
 }
 
+/** Campo prezzo che accetta anche "6,50" o "6." mentre si scrive. */
+function PriceInput({ value, onChange }: { value: number; onChange: (value: number) => void }) {
+  const [text, setText] = useState(String(value).replace(".", ","));
+  useEffect(() => {
+    const current = Number(text.replace(",", "."));
+    if (!Number.isFinite(current) || current !== value) {
+      setText(String(value).replace(".", ","));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+  return (
+    <input
+      inputMode="decimal"
+      value={text}
+      onChange={(event) => {
+        const next = event.target.value.replace(/[^0-9.,]/g, "");
+        setText(next);
+        const number = Number(next.replace(",", "."));
+        if (next !== "" && Number.isFinite(number) && number >= 0) {
+          onChange(Math.round(number * 100) / 100);
+        } else if (next === "") {
+          onChange(0);
+        }
+      }}
+      onBlur={() => setText(String(value).replace(".", ","))}
+      placeholder="0"
+    />
+  );
+}
+
 function newPosition(index: number): PrintPosition {
   return { id: `posizione_${Date.now().toString(36)}_${index}`, label: "", price: 0 };
 }
@@ -502,16 +532,9 @@ export default function PrintPositionsPage() {
                       onChange={(e) => updatePosition(index, { label: e.target.value })}
                       placeholder="es. Fronte"
                     />
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
+                    <PriceInput
                       value={position.price}
-                      onChange={(e) =>
-                        updatePosition(index, {
-                          price: Math.max(0, Number(e.target.value.replace(",", ".")) || 0),
-                        })
-                      }
+                      onChange={(price) => updatePosition(index, { price })}
                     />
                     <input
                       value={position.image ?? ""}
