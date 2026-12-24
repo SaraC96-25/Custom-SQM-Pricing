@@ -20,6 +20,11 @@ export const SECTIONS: Record<SectionKey, { title: string; tabs: Tab[] }> = {
         end: true,
       },
       {
+        to: "/app/posizioni-stampa",
+        label: "Posizioni stampa",
+        hint: "Sovrapprezzo a pezzo per Fronte, Retro, Maniche…",
+      },
+      {
         to: "/app/anteprima-stampa",
         label: "Anteprima di stampa",
         hint: "Attiva l'anteprima a pagamento sui prodotti",
