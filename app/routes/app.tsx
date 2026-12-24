@@ -21,14 +21,9 @@ export default function App() {
     <ShopifyAppProvider embedded apiKey={apiKey}>
       <PolarisAppProvider i18n={en}>
         <s-app-nav>
-          <s-link href="/app">Custom SQM Pricing</s-link>
-          <s-link href="/app/preview-products">Anteprima di stampa</s-link>
-          <s-link href="/app/import-tech-specs">Import tech specs</s-link>
-          <s-link href="/app/uso-importer">Uso Importer</s-link>
-          <s-link href="/app/categoria-prodotto-importer">Categoria prodotto</s-link>
-          <s-link href="/app/collection-seo-importer">Collection SEO</s-link>
-          <s-link href="/app/tag-importer">TAG Importer</s-link>
-          <s-link href="/app/vopo-cleaner">VOPO cleaner</s-link>
+          <s-link href="/app">Prezzi prodotto</s-link>
+          <s-link href="/app/contenuti">Contenuti prodotto</s-link>
+          <s-link href="/app/strumenti">Strumenti in blocco</s-link>
         </s-app-nav>
         <Outlet />
       </PolarisAppProvider>

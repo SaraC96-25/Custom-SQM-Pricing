@@ -8,6 +8,7 @@ import { Form, Link, useFetcher, useLoaderData } from "react-router";
 import { useAppBridge } from "@shopify/app-bridge-react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { SectionTabs } from "../components/section-tabs";
 import {
   EMPTY_PROMO_CONFIG,
   normalizePromoConfig,
@@ -1670,8 +1671,9 @@ export default function Index() {
   const sanitizedProductConfigJson = buildProductAdvancedConfigFromForm(productConfig);
 
   return (
-    <s-page heading="Custom SQM Pricing">
+    <s-page heading="Prezzi prodotto">
       <style>{styles}</style>
+      <SectionTabs section="prezzi" />
 
         <div className="sqm-layout">
           <aside className="sqm-sidebar">
